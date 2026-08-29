@@ -3,19 +3,23 @@
 import { useEffect, useState } from "react";
 import { getTopics, searchQuestions, type Question } from "@/lib/questions";
 import { ChevronRight } from "lucide-react";
+import { useCategory } from "@/app/providers";
 
 export default function StudyPage() {
+  const { category } = useCategory();
   const [topics, setTopics] = useState<{ topic: string; count: number }[]>([]);
   const [activeTopic, setActiveTopic] = useState<string | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
 
   useEffect(() => {
-    setTopics(getTopics());
-  }, []);
+    setTopics(getTopics(category));
+    setActiveTopic(null);
+    setQuestions([]);
+  }, [category]);
 
   useEffect(() => {
-    if (activeTopic) setQuestions(searchQuestions({ topic: activeTopic }));
-  }, [activeTopic]);
+    if (activeTopic) setQuestions(searchQuestions({ topic: activeTopic, category }));
+  }, [activeTopic, category]);
 
   return (
     <div className="max-w-6xl mx-auto fade-in">
@@ -55,17 +59,27 @@ export default function StudyPage() {
                 <ChevronRight size={18} className="flex-shrink-0 mt-1 transition-transform group-open:rotate-90" />
               </summary>
               <div className="mt-4 space-y-2">
-                {q.options.map((opt, idx) => (
-                  <div
-                    key={idx}
-                    className={`px-3 py-2 rounded-lg text-sm border ${
-                      idx === q.correctAnswer ? "border-success bg-success/10" : "border-[rgb(var(--border))]"
-                    }`}
-                  >
-                    <span className="font-bold mr-2">{String.fromCharCode(65 + idx)}.</span>
-                    {opt}
-                  </div>
-                ))}
+                {Array.isArray(q.correctAnswer) && (
+                  <p className="text-xs text-[rgb(var(--text-muted))] pb-1">
+                    Select {q.correctAnswer.length} correct answers
+                  </p>
+                )}
+                {q.options.map((opt, idx) => {
+                  const isCorrect = Array.isArray(q.correctAnswer)
+                    ? q.correctAnswer.includes(idx)
+                    : idx === q.correctAnswer;
+                  return (
+                    <div
+                      key={idx}
+                      className={`px-3 py-2 rounded-lg text-sm border ${
+                        isCorrect ? "border-success bg-success/10" : "border-[rgb(var(--border))]"
+                      }`}
+                    >
+                      <span className="font-bold mr-2">{String.fromCharCode(65 + idx)}.</span>
+                      {opt}
+                    </div>
+                  );
+                })}
                 {q.explanation && <p className="text-sm text-[rgb(var(--text-muted))] pt-2">{q.explanation}</p>}
                 {q.examTip && (
                   <p className="text-sm text-brand-500 pt-1">

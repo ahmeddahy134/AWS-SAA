@@ -3,22 +3,31 @@
 import { useEffect, useMemo, useState } from "react";
 import { getTopics, searchQuestions, type Question } from "@/lib/questions";
 import { Search as SearchIcon } from "lucide-react";
+import { useCategory } from "@/app/providers";
 
 const DIFFICULTIES = ["Easy", "Medium", "Hard"];
 
 export default function SearchPage() {
+  const { category } = useCategory();
   const [q, setQ] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [topic, setTopic] = useState("");
   const [topics, setTopics] = useState<{ topic: string; count: number }[]>([]);
 
   useEffect(() => {
-    setTopics(getTopics());
-  }, []);
+    setTopics(getTopics(category));
+    setTopic("");
+  }, [category]);
 
   const results: Question[] = useMemo(
-    () => searchQuestions({ q: q || undefined, difficulty: difficulty || undefined, topic: topic || undefined }),
-    [q, difficulty, topic]
+    () =>
+      searchQuestions({
+        q: q || undefined,
+        difficulty: difficulty || undefined,
+        topic: topic || undefined,
+        category,
+      }),
+    [q, difficulty, topic, category]
   );
 
   return (

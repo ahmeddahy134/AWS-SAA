@@ -117,8 +117,10 @@ export function searchQuestions(params: {
   difficulty?: string;
   service?: string;
   examNumber?: number;
+  category?: string;
 }): Question[] {
   let items = getAllQuestions();
+  if (params.category) items = items.filter((q) => q.category === params.category);
   if (params.examNumber) items = items.filter((q) => q.examNumber === params.examNumber);
   if (params.topic) items = items.filter((q) => q.topic === params.topic);
   if (params.difficulty) items = items.filter((q) => q.difficulty === params.difficulty);
