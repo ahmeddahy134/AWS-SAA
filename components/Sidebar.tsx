@@ -32,6 +32,7 @@ const NAV = [
 const CATEGORIES = [
   { id: "SAA-C03", label: "SAA-C03", desc: "Solutions Architect" },
   { id: "DVA-C02", label: "DVA-C02", desc: "Developer Associate" },
+  { id: "SOA-C03", label: "SOA-C03", desc: "CloudOps Engineer" },
 ];
 
 export function Sidebar() {
