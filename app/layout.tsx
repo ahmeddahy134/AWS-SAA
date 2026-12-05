@@ -4,8 +4,8 @@ import { Providers } from "./providers";
 import { Sidebar } from "@/components/Sidebar";
 
 export const metadata: Metadata = {
-  title: "AWS Exam Prep — SAA-C03 & DVA-C02",
-  description: "Premium practice platform for AWS Certified Solutions Architect and Developer Associate exams",
+  title: "AWS Exam Prep — SAA-C03, DVA-C02, SOA-C03 & AIF-C01",
+  description: "Premium practice platform for AWS Certified Solutions Architect, Developer, CloudOps Engineer and AI Practitioner exams",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

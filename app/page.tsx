@@ -52,6 +52,16 @@ const CATEGORY_META: Record<string, { title: string; badge: string; color: strin
     badge: "DVA-C02",
     color: "from-emerald-600 to-teal-600",
   },
+  "SOA-C03": {
+    title: "AWS CloudOps Engineer Associate",
+    badge: "SOA-C03",
+    color: "from-orange-600 to-amber-600",
+  },
+  "AIF-C01": {
+    title: "AWS Certified AI Practitioner",
+    badge: "AIF-C01",
+    color: "from-fuchsia-600 to-purple-600",
+  },
 };
 
 export default function Home() {

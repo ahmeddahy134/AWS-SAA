@@ -2,6 +2,7 @@ import { parseQuestions, type RawQuestion } from "./services/parser";
 import saaData from "@/data/questions-pdf.json";
 import dvaData from "@/data/dva-c02-questions.json";
 import soaData from "@/data/soa-c03-questions.json";
+import aifData from "@/data/aif-c01-questions.json";
 
 export interface Question {
   id: string;
@@ -56,10 +57,13 @@ const saaParsed = parseQuestions(saaData as RawQuestion[], { examSize: 65, start
 const dvaParsed = parseQuestions(dvaData as unknown as RawQuestion[], { examSize: 65, startingExamNumber: 1 });
 const soaParsed = parseQuestions(soaData as unknown as RawQuestion[], { examSize: 65, startingExamNumber: 1 });
 
+const aifParsed = parseQuestions(aifData as unknown as RawQuestion[], { examSize: 65, startingExamNumber: 1 });
+
 const BUNDLED_QUESTIONS: Question[] = [
   ...saaParsed.normalized.map((n, idx) => toQuestion(n, n.externalId || `saa-${idx}`)),
   ...dvaParsed.normalized.map((n, idx) => toQuestion(n, n.externalId || `dva-${idx}`)),
-  ...soaParsed.normalized.map((n, idx) => toQuestion(n, n.externalId || `soa-${idx}`))
+  ...soaParsed.normalized.map((n, idx) => toQuestion(n, n.externalId || `soa-${idx}`)),
+  ...aifParsed.normalized.map((n, idx) => toQuestion(n, n.externalId || `aif-${idx}`))
 ];
 
 const CUSTOM_QUESTIONS_KEY = "saa:customQuestions";

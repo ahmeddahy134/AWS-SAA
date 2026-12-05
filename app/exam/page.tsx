@@ -9,6 +9,7 @@ import { Timer } from "@/components/Timer";
 import { ScoreSummary } from "@/components/ScoreSummary";
 import { ChevronLeft, ChevronRight, Maximize, Send, Loader2 } from "lucide-react";
 import { useCategory } from "@/app/providers";
+import { getExamConfig } from "@/lib/exams";
 
 type Phase = "setup" | "running" | "submitted";
 
@@ -106,8 +107,9 @@ export default function ExamPage() {
     function onKey(e: KeyboardEvent) {
       if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
       const key = e.key.toLowerCase();
-      if (["a", "b", "c", "d"].includes(key)) {
-        selectAnswer("abcd".indexOf(key));
+      const letterIdx = "abcde".indexOf(key);
+      if (key.length === 1 && letterIdx >= 0 && letterIdx < (questions[current]?.options.length ?? 0)) {
+        selectAnswer(letterIdx);
       } else if (key === "arrowright") {
         setCurrent((c) => Math.min(c + 1, questions.length - 1));
       } else if (key === "arrowleft") {
@@ -140,7 +142,7 @@ export default function ExamPage() {
       <div className="max-w-lg mx-auto fade-in">
         <h1 className="text-2xl font-bold mb-1">Start an Exam</h1>
         <p className="text-sm text-[rgb(var(--text-muted))] mb-6">
-          65 questions, timed, with a full palette and review screen — matching the real Pearson VUE experience.
+          Timed ({Math.round(getExamConfig(category).timeLimitSec / 60)} minutes, pass mark {getExamConfig(category).passPercent}%), with a full palette and review screen — modeled on the real Pearson VUE experience.
           Progress is saved locally in this browser.
         </p>
 

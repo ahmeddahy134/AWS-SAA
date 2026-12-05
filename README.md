@@ -1,18 +1,29 @@
-# AWS SAA-C03 Exam Prep Platform (Static, No Database)
+# AWS Exam Prep Platform — SAA-C03, DVA-C02, SOA-C03, AIF-C01 (Static, No Database)
 
 A complete, single-project Next.js 14 app that deploys to Vercel with **zero external dependencies** — no database, no separate backend, no environment variables to configure. Every page is statically pre-rendered; all app state (exam progress, bookmarks, analytics, imported questions) lives in the browser's `localStorage`.
 
 **→ See `DEPLOY_VERCEL.md` for deploy steps (it's just: push to GitHub, import into Vercel, done).**
 
-## ⚠️ About the bundled question content
+## Question banks
 
-`data/sample-questions.json` contains **20 original practice questions written from scratch** for this project — not extracted from any exam dump, braindump, or third-party question bank. They demonstrate the full app end-to-end. This is a demo-sized set, not a full study bank — use the in-app **Import Questions** page to add your own legitimately-created or properly-licensed questions.
+Switch exams from the sidebar. Bundled banks (all in `data/`, loaded at build time):
+
+| Exam | File | Notes |
+|---|---|---|
+| SAA-C03 | `questions-pdf.json` | Solutions Architect Associate |
+| DVA-C02 | `dva-c02-questions.json` | Developer Associate |
+| SOA-C03 | `soa-c03-questions.json` | CloudOps Engineer Associate |
+| **AIF-C01** | `aif-c01-questions.json` | **AI Practitioner — 420 questions** (65-question exams, 90 min, 70% pass mark) |
+
+**AIF-C01 import notes:** extracted from a 452-question solved PDF. 32 HOTSPOT/drag-and-drop items were left out because they cannot be graded as multiple choice. Answers are the ones highlighted in the source (community-voted); the source has no written explanations, so each question links to its discussion page. Topics are assigned to the five official AIF-C01 domains by keyword rules. Per-exam time limit and pass mark live in `lib/exams.ts`.
+
+`data/sample-questions.json` is an unused 20-question original demo set kept for reference.
 
 ## How data persistence works without a database
 
 | Data | Where it lives |
 |---|---|
-| The question bank | `data/sample-questions.json`, bundled into the app at build time |
+| The question banks | `data/*.json`, bundled into the app at build time |
 | Anything you import via `/import` | Browser `localStorage`, merged with the bundled set at runtime |
 | Exam sessions, answers, scores | Browser `localStorage` |
 | Bookmarks (favorites / review-later) | Browser `localStorage` |
@@ -50,7 +61,8 @@ aws-saa-vercel/
 │   ├── questions.ts            # loads the bundled JSON + any imported questions, search/filter helpers
 │   ├── store.ts                # all persistence: sessions, bookmarks, analytics — via localStorage
 │   └── services/parser.ts      # generic question normalization logic (runs client-side)
-├── data/sample-questions.json  # original 20-question starter bank, bundled at build time
+├── data/*.json                 # question banks, bundled at build time
+│   lib/exams.ts                # per-exam time limit + pass mark
 └── DEPLOY_VERCEL.md
 ```
 

@@ -1,3 +1,4 @@
+import { getExamConfig } from "./exams";
 import { getAllQuestions, getQuestionById, shuffle, type Question } from "./questions";
 
 const SESSIONS_KEY = "saa:sessions";
@@ -23,6 +24,7 @@ export interface StoredSession {
   submittedAt: string | null;
   durationSec: number;
   timeLimitSec: number;
+  category?: string;
   score: number | null;
   passed: boolean | null;
   attempts: Record<string, StoredAttempt>;
@@ -114,7 +116,8 @@ export function startSession(opts: {
     startedAt: new Date().toISOString(),
     submittedAt: null,
     durationSec: 0,
-    timeLimitSec: 9360, // ~156 min, matches real exam pacing
+    category: opts.category || getSelectedCategory(),
+    timeLimitSec: getExamConfig(opts.category || getSelectedCategory()).timeLimitSec,
     score: null,
     passed: null,
     attempts,
@@ -194,7 +197,8 @@ export function submitSession(sessionId: string) {
   const correct = attemptList.filter((a) => a.isCorrect).length;
   const skipped = attemptList.filter((a) => a.selectedAnswer === null).length;
   const score = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
-  const passed = score >= 72;
+  const sessionCategory = session.category || getQuestionById(session.questionIds[0])?.category;
+  const passed = score >= getExamConfig(sessionCategory).passPercent;
 
   session.status = "submitted";
   session.submittedAt = new Date().toISOString();

@@ -39,7 +39,7 @@ Visit your deployment URL and try **Practice Mode** or **Exam Mode** — you sho
 
 Go to **Import Questions** in the app's sidebar (`/import`) and upload a JSON file — parsing and storage happen entirely in the browser via `localStorage`. See `lib/services/parser.ts` for the expected JSON shape. Imported questions persist in that browser until cleared (there's a "Clear imported questions" button on the same page).
 
-To ship a larger *default* question bank to everyone (not just your own browser), instead edit `data/sample-questions.json` directly and redeploy — that file is bundled into the app at build time and is what every visitor sees by default.
+To ship a larger *default* question bank to everyone (not just your own browser), instead add or edit a JSON file in `data/` (and register it in `lib/questions.ts`) and redeploy — that file is bundled into the app at build time and is what every visitor sees by default.
 
 ## Local development
 
